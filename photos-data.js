@@ -9,7 +9,6 @@ const ALBUM_PHOTOS = {
     "images/AeroIndia/skat-upsidedown.webp",
     "images/AeroIndia/tejas-symmetry.jpg",
     "images/AeroIndia/tejas-side-under.webp",
-    "images/AeroIndia/tejas-symmetry.webp",
     "images/AeroIndia/tejas-side-dive.webp",
     "images/AeroIndia/f35-sidetakeoff.webp",
     "images/AeroIndia/su57-sideglare.webp",
