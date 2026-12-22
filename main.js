@@ -35,7 +35,7 @@ const observer = new IntersectionObserver(
         });
     },
     {
-        threshold: 0.15
+        threshold: 0.01
     }
 );
 
@@ -158,15 +158,32 @@ function initJustifiedGallery(container, photoPaths) {
     Promise.all(
         photoPaths.map(src => new Promise(resolve => {
             const img = new Image();
-            img.onload = () => resolve({
+            let settled = false;
+
+            const finish = (result) => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
+                resolve(result);
+            };
+
+            const timer = setTimeout(() => finish(null), 8000);
+
+            img.onload = () => finish({
                 image: src,
                 ratio: img.naturalWidth / img.naturalHeight
             });
-            img.onerror = () => resolve(null);
+            img.onerror = () => finish(null);
             img.src = src;
         }))
     ).then(results => {
         const loadedPhotos = results.filter(Boolean);
+
+        // Ensure the wrapper reveals even if it was 0px tall before images loaded
+        const revealWrapper = container.closest(".reveal");
+        if (revealWrapper) {
+            revealWrapper.classList.add("visible");
+        }
 
         function createRow(photos, height) {
             const rowElement = document.createElement("div");
