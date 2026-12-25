@@ -354,3 +354,22 @@ document.addEventListener("keydown", function(event) {
     }
 
 });
+
+
+
+/*--------copyright footer (added to every page)------------*/
+
+const siteFooter = document.createElement("footer");
+
+siteFooter.style.cssText =
+    "padding:2.5rem 1.25rem;text-align:center;color:var(--secondary);" +
+    "font-family:var(--body-font);font-size:.875rem;line-height:1.6;";
+
+siteFooter.innerHTML = `
+    © 2026 Sagar Dudhe. All Rights Reserved.<br>
+    No photograph may be copied, republished or sold without written permission.
+    <a href="mailto:sagar.s.dudhe@gmail.com?subject=Photo%20permission%20request"
+       style="color:var(--text);">Request permission</a>
+`;
+
+document.body.appendChild(siteFooter);
